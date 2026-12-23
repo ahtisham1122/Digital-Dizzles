@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Dizzles | Creative and content agency in Mirpur</title>
+  <meta name="description" content="Videos, websites, apps and campaigns, made in-house by one team in Mirpur, Azad Kashmir.">
+  <link rel="icon" href="images/logo-red.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- The shape of the logo. The hero video is cut to this shape in style.css -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <clipPath id="d-shape" clipPathUnits="objectBoundingBox">
+      <path transform="scale(0.00099502 0.00147059) translate(-105 -85)" d="M425 85H770A340 340 0 0 1 770 765H425V560H578V635H735A215 215 0 0 0 735 205H578V395H425Z M105 245H258V400H105Z M262 405H412V560H262Z M130 95H212V180H130Z M265 160H345V240H265Z"/>
+    </clipPath>
+  </svg>
+
+  <header class="nav">
+    <a class="logo display" href="index.html"><img src="images/logo-red.svg" alt="">Digital Dizzles</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="services.html">Services</a>
+      <a href="work.html">Work</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-button" href="https://wa.me/923700885172">WhatsApp us</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-stage">
+        <video class="hero-d" src="videos/hero.mp4" poster="images/hero-mosaic.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+        <div class="hero-copy">
+          <h1>We don’t<br>do boring.</h1>
+          <p class="hero-text">Videos, websites, apps and campaigns, made in-house by one team in Mirpur.</p>
+        </div>
+        <button class="button hero-button" type="button">Play the showreel</button>
+      </div>
+    </section>
+
+    <dialog class="showreel" aria-label="Showreel">
+      <button type="button">Close</button>
+      <video src="videos/showreel.mp4" poster="images/showreel.jpg" controls playsinline preload="none"></video>
+    </dialog>
+
+    <!-- CONFIRM BEFORE LAUNCH: are these numbers correct? -->
+    <section class="numbers after-hero">
+      <p class="display"><span>1,000+</span> videos edited, <span>500+</span> posts created and <span>30+</span> clients served this year.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Our work</h2>
+        <a class="button outline" href="work.html">See all work</a>
+      </div>
+      <!-- Filled by js/home.js: one card for each type in js/data.js -->
+      <div class="type-grid" id="type-cards"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>What we make</h2>
+        <a class="button outline" href="services.html">All services</a>
+      </div>
+      <ul class="service-grid">
+        <li><a href="services.html#video-editing"><h3>Video editing</h3><p>Reels, ads and films, with captions and sound.</p></a></li>
+        <li><a href="services.html#product-shoots"><h3>Product shoots</h3><p>Photos and clips of your products, ready to post.</p></a></li>
+        <li><a href="services.html#social-media"><h3>Social media</h3><p>Content planned, made and posted every month.</p></a></li>
+        <li><a href="services.html#graphic-design"><h3>Graphic design</h3><p>Logos, posts, banners and print that match.</p></a></li>
+        <li><a href="services.html#websites"><h3>Websites</h3><p>Fast sites that work well on phones.</p></a></li>
+        <li><a href="services.html#apps"><h3>Apps</h3><p>Mobile and web apps built around your customers.</p></a></li>
+        <li><a href="services.html#ai-automation"><h3>AI automation</h3><p>Let AI handle replies, reports and data entry.</p></a></li>
+        <li><a href="services.html#marketing"><h3>Marketing</h3><p>Campaigns from the first idea to the results.</p></a></li>
+      </ul>
+    </section>
+
+    <!-- CONFIRM BEFORE LAUNCH: does the client agree to this quote? -->
+    <section class="quote">
+      <img src="images/office/office-4.jpg" alt="Meeting with a client" loading="lazy">
+      <blockquote>
+        <p class="quote-text">“They changed our business.”</p>
+        <p><b>CEO, Metro Furniture</b><br><span class="grey">Top-tier video content that brought customers into the store.</span></p>
+      </blockquote>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>The team</h2>
+        <a class="button outline" href="team.html">Meet everyone</a>
+      </div>
+      <!-- Filled by js/home.js with the first 4 entries in js/data.js -->
+      <ul class="team-grid" id="home-team"></ul>
+    </section>
+
+    <section class="section home-contact">
+      <h2>Got something<br>to make?</h2>
+      <p>Send us the idea on WhatsApp. We’ll reply with how we’d do it.</p>
+      <a class="button" href="https://wa.me/923700885172">WhatsApp us</a>
+      <a class="button outline" href="contact.html">Other ways to reach us</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <p class="display">Digital Dizzles</p>
+      <p>Creative and content agency in Mirpur, Azad Kashmir.</p>
+    </div>
+    <div>
+      <p class="label">Pages</p>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="work.html">Work</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div>
+      <p class="label">Follow</p>
+      <a href="https://instagram.com/digital.dizzles">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61557687405413">Facebook</a>
+      <a href="https://www.linkedin.com/company/digitaldizzles">LinkedIn</a>
+    </div>
+    <div>
+      <p class="label">Office</p>
+      <p>SCO Software Technology Park<br>Mirpur, Azad Kashmir</p>
+      <a href="https://wa.me/923700885172">+92 370 0885172</a>
+      <a href="mailto:digitaldizzlesofficial@gmail.com">digitaldizzlesofficial@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

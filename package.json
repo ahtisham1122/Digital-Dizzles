@@ -1,8 +1,0 @@
-{
-  "name": "sayed-hamza-portfolio",
-  "private": true,
-  "description": "Static portfolio site. No runtime dependencies, no bundler — build.js only stitches the shared navbar/footer partials into each page.",
-  "scripts": {
-    "build": "node build.js"
-  }
-}

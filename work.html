@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work | Digital Dizzles</title>
+  <meta name="description" content="Videos, brand films, store campaigns, product shoots, social media and websites by Digital Dizzles.">
+  <link rel="icon" href="images/logo-red.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo display" href="index.html"><img src="images/logo-red.svg" alt="">Digital Dizzles</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-button" href="https://wa.me/923700885172">WhatsApp us</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <h1>Our work</h1>
+      <p>Click any video to watch it with sound.</p>
+      <a class="button" href="https://wa.me/923700885172">WhatsApp us</a>
+      <nav class="filters" aria-label="Show one type of video">
+        <a href="work.html">All</a>
+        <a href="#short-form">Short-form</a>
+        <a href="#long-form">Long-form</a>
+        <a href="#talking-head">Talking head</a>
+        <a href="#product-ads">Product ads</a>
+      </nav>
+    </section>
+
+    <!-- Filled by js/work.js from js/data.js -->
+    <div id="work-list"></div>
+
+    <dialog class="player" aria-label="Video player">
+      <button type="button">Close</button>
+      <video controls playsinline></video>
+    </dialog>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <p class="display">Digital Dizzles</p>
+      <p>Creative and content agency in Mirpur, Azad Kashmir.</p>
+    </div>
+    <div>
+      <p class="label">Pages</p>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="work.html">Work</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div>
+      <p class="label">Follow</p>
+      <a href="https://instagram.com/digital.dizzles">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61557687405413">Facebook</a>
+      <a href="https://www.linkedin.com/company/digitaldizzles">LinkedIn</a>
+    </div>
+    <div>
+      <p class="label">Office</p>
+      <p>SCO Software Technology Park<br>Mirpur, Azad Kashmir</p>
+      <a href="https://wa.me/923700885172">+92 370 0885172</a>
+      <a href="mailto:digitaldizzlesofficial@gmail.com">digitaldizzlesofficial@gmail.com</a>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/work.js"></script>
+</body>
+</html>

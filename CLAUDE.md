@@ -1,33 +1,82 @@
-# CLAUDE.md
+# Digital Dizzles website
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Portfolio site for a creative agency in Mirpur. It is uploaded to shared hosting.
 
-## What this is
+## Rules
+- Plain HTML, CSS and JavaScript only. No frameworks, libraries, npm, build step or CDN links.
+- Do not over-engineer. Use the simplest code that works. If CSS can do it, don't use JavaScript.
+- Don't add features, pages or files that were not asked for.
+- Never invent clients, numbers, reviews or people.
+- `design/` holds the first approved pictures (layout reference only). "Version 2 direction" below wins wherever they disagree.
 
-Static portfolio site for Sayed Hamza (video editor / motion designer). Plain HTML/CSS/JS — no runtime dependencies, no bundler, no framework. Deployed to Netlify.
+## Where things are
+- `js/data.js`: all videos (`types`, `videos`, Cloudinary helper `cloud()`) and the team. Most updates only need this file.
+- There is no single-project page: clicking a video on Work plays it in a pop-up.
+- `css/style.css`: all styles, with a contents list at the top.
+- `js/main.js`: shared by every page. The other files in `js/` belong to the page with the same name (`home.js` is for `index.html`).
+- The nav and footer are copied into each HTML page. Change them in every page.
+- `videos/hero.mp4` is one video cut to the logo shape. Replacing it means making a new mosaic
+  with the same layout as `images/hero-mosaic.jpg` (1508 x 1020).
 
-## Commands
+## Videos
+MP4 (H.264). Previews go in `videos/previews/`: about 5 seconds, no sound, under 1 MB.
 
-- `node build.js` — stitches `partials/navbar.html` and `partials/footer.html` into every top-level `*.html` page, in place. Run this after editing either partial.
-- No test suite, linter, or build step beyond the above. There is no dev server config; open HTML files directly or use a static file server (e.g. the VS Code Live Server extension — `.vscode/settings.json` sets its port to 5501).
+## Before launch
+- Add the team photos named in `js/data.js` to `images/team/` and the office photos to `images/office/` (office-1 to office-4.jpg). Missing team photos show `dummy.svg`.
+- Search `index.html` for CONFIRM BEFORE LAUNCH.
+- `upload/` holds only the files the site needs; `upload.zip` is its contents. Upload those to `public_html`.
 
-## Architecture
+## Version 2 direction
+If this disagrees with the pictures in `design/`, this wins. The rules above still apply:
+plain HTML, CSS and JavaScript, the simplest code, no over-engineering.
 
-**Partial-stitching, not templating.** `partials/navbar.html` and `partials/footer.html` are the source of truth for nav/footer markup. Each page embeds them between `<!-- include:navbar --> ... <!-- /include:navbar -->` and `<!-- include:footer --> ... <!-- /include:footer -->` marker comments. `build.js` reads the partials and replaces the marker contents in every page. Pages remain valid, self-contained static HTML either way — the script only keeps the duplicated copies in sync. **Never hand-edit the nav or footer markup inside a page** — edit the partial and re-run `node build.js`, or the copies will drift.
+### 1. Look: near-black, white text, soft red fade (current design)
+- Background `--bg` #0b0b0c, panels `--panel` #151516, thin borders `--line` #2a2a2c.
+- Text white; secondary text `--grey` #a9a9ad.
+- Red #f0241a is the accent only: buttons, active menu link, small marks.
+- No full red sections. Use the soft red glow `--fade` (set once in style.css) at the top of a section instead.
+- Lots of space, calm motion. No pixel art, bouncing, spinning or bright blocks of colour.
+  The logo (with its squares) stays as it is.
+- Square corners, no shadows.
 
-Not every page has both markers (e.g. `game.html` has no footer markers) — `build.js` leaves a page's content alone for whichever partial it doesn't include.
+### 2. Fonts: the same on every page
+- Headings: Archivo (`fonts/archivo.woff2`), weight 700. Everything else: Inter Tight (`fonts/inter-tight.woff2`).
+- All sizes are CSS variables in style.css; use only those:
+  h1 clamp(44px, 6vw, 88px) · h2 clamp(34px, 4vw, 56px) · h3 clamp(22px, 2vw, 28px) weight 600 ·
+  body 18px weight 400 · small text 16px.
+- Bold (600): names, labels and important words only.
+- Italic: client quotes only, using the real `fonts/inter-tight-italic.woff2`.
+- `fonts/anybody.woff2` and the `instrument-sans` files are from the old design and are no longer used.
 
-`portfolio-loader.html` and `partials/hamzaedit-footer.html` are standalone, self-contained HTML documents (their own inline `<style>`, not wired into the include system) — don't assume they follow the partial-stitching convention.
+### 3. Layout: clear at first glance
+- Every page starts with one clear heading, one short sentence and one button.
+- Same page width, side padding and section spacing on every page.
+- One idea per section. Short text. Similar things line up in a simple grid.
+- The menu is the same on every page, sticks to the top, and shows the current page in red.
+- Menu order: Home, Services, Work, Team, Contact, then "WhatsApp us".
 
-**CSS/JS mirror the same split, one file per concern:**
-- `css/global/` + `js/global/` — cross-page concerns: `variables.css` (design tokens: colors, fonts, the `--accent` custom property), `base.css`, `typography.css`, `navbar.css`/`nav.js`, `footer.css`/`footer.js`, `cursor.css`/`cursor.js`, `email-decode.js` (scramble-decode animation for any `.sh-email-cta` element — targets a class, not an id, since the footer partial can appear on any page).
-- `css/pages/` + `js/pages/` — one file pair per page (e.g. `home.css`/`home.js`, `about.css`/`about.js`).
-- `css/components/` — shared components used across multiple pages (e.g. `page-header.css`).
+### 4. Pages
+- Home (index.html): short introduction to everything. Hero with the D, 4 featured projects, short services list,
+  numbers, client quote, small team preview, contact. Each part links to its full page.
+- Services (services.html): all 8 services (Video editing, Product shoots, Social media, Graphic design, Websites,
+  Apps, AI automation, Marketing). Each has a picture, short explanation, what is included (marked CONFIRM until
+  approved), a link to related work and a "WhatsApp us" button. Jump buttons at the top. Every Services link points here.
+- Work (work.html): heading "Our work". Category buttons always visible; 3D cards above them; video wall inside.
+  project.html stays the single-project page.
+- Team (team.html): who we are, a group photo, then every member with photo, name, role, short intro, skills and
+  links to their work. Optional team fields in data.js: intro, skills, projects; leave out anything empty.
+  Until real photos arrive, show initials on a dark panel.
+- Contact (contact.html): form, WhatsApp, email, Instagram and office address.
 
-Pages load global CSS/JS first, then page-specific files. Scripts are loaded with `defer` at the end of `<body>`, in the order: `cursor.js`, `email-decode.js`, `nav.js`, `footer.js`, then page-specific scripts.
+### 5. Motion
+- One main motion per page; everything else calm. Home: the D and the scroll through it. Services: the picture
+  changes as you move through the services. Work: 3D cards and video previews. Team: photo appears on hover
+  (shown normally on phones). Contact: none.
+- Motion never hides text, delays the page or makes it harder to use. Respect prefers-reduced-motion.
 
-Design tokens live in `css/global/variables.css` as CSS custom properties (`--sh-orange`, `--sh-ink`, `--sh-bone`, `--sh-display`, `--sh-body`, `--sh-mono`, `--accent`) — prefer these over hardcoded colors/fonts in page CSS.
-
-## Netlify
-
-`netlify.toml` disables Netlify's legacy post-processing/asset-optimization step (`skip_processing = true`). It was minifying JS and corrupting string literals containing apostrophes (e.g. in `js/global/nav.js`). Since there's no build step to begin with, nothing needs bundling or minifying — don't re-enable this.
+### 6. Order of work
+1. Colours, fonts, spacing and menu in style.css for all pages.
+2. Home and Services, then stop for review.
+3. After approval: Work, Team, then Contact.
+4. Check every page on desktop and phone: same fonts, colours and spacing, no broken links, no console errors.
+Never invent clients, numbers, reviews or team details. Ask.

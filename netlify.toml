@@ -1,7 +1,0 @@
-# Netlify's legacy "Post processing / Asset optimization" feature runs its
-# own JS minifier over deployed files, which was corrupting string literals
-# containing apostrophes (e.g. "Let's Create" -> "LET\") in js/global/nav.js.
-# This is a static site with no build step, so nothing needs bundling or
-# minifying anyway — skip it entirely.
-[build.processing]
-  skip_processing = true
