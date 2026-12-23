@@ -1,0 +1,150 @@
+/* Contact page: info panel + booking timeline widget. */
+.sh-contact-wrap {
+  display: grid;
+  gap: 3rem;
+  padding: 0 clamp(1.25rem, 5vw, 5rem) clamp(4rem, 8vh, 6rem);
+}
+
+@media (min-width: 1000px) {
+  .sh-contact-wrap { grid-template-columns: 0.9fr 1.1fr; }
+}
+
+.sh-contact-info h2 {
+  font-family: var(--sh-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  color: var(--sh-bone);
+  margin-bottom: 1rem;
+}
+
+.sh-booker {
+  border: 1px solid color-mix(in srgb, var(--sh-bone) 16%, transparent);
+  border-radius: 16px;
+  background: var(--sh-ink-2);
+  overflow: hidden;
+}
+
+.sh-booker .bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 1.2rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--sh-bone) 12%, transparent);
+  font-family: var(--sh-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sh-taupe);
+}
+
+.sh-booker .inner { padding: 1.4rem; }
+
+.sh-time-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sh-time-row input,
+.sh-time-row select {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+.sh-field { margin-bottom: 1rem; }
+
+.sh-field label {
+  display: block;
+  font-family: var(--sh-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sh-taupe);
+  margin-bottom: 0.4rem;
+}
+
+.sh-field input,
+.sh-field select,
+.sh-field textarea {
+  width: 100%;
+  background: var(--sh-ink);
+  border: 1px solid color-mix(in srgb, var(--sh-bone) 20%, transparent);
+  border-radius: 8px;
+  color: var(--sh-bone);
+  font-family: var(--sh-body);
+  font-size: 0.95rem;
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.25s ease;
+}
+
+.sh-field input:focus,
+.sh-field select:focus,
+.sh-field textarea:focus {
+  outline: none;
+  border-color: var(--sh-orange);
+}
+
+.sh-field .err {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--sh-orange);
+}
+
+.sh-book-submit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  justify-content: center;
+  background: var(--sh-orange);
+  color: var(--sh-ink);
+  border: 0;
+  border-radius: 10px;
+  font-family: var(--sh-display);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  font-size: 1.15rem;
+  padding: 0.95rem 1.4rem;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.sh-book-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px -18px color-mix(in srgb, var(--sh-orange) 80%, transparent);
+}
+
+.sh-book-submit:active { transform: scale(0.98); }
+
+.sh-book-submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+
+.sh-book-done {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.sh-book-done .tcbig {
+  font-family: var(--sh-mono);
+  color: var(--sh-orange);
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+}
+
+.sh-book-done h3 {
+  font-family: var(--sh-display);
+  font-weight: 800;
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
+  color: var(--sh-bone);
+  margin: 0.7rem 0;
+}
+
+.sh-book-done p { color: var(--sh-taupe); }
+

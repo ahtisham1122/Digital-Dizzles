@@ -1,0 +1,7 @@
+*.pdf binary
+*.svg text eol=lf
+*.webm binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.webp binary

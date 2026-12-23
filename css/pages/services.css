@@ -1,0 +1,119 @@
+/* Services page: accordion slices. */
+.sh-slices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 clamp(1.25rem, 5vw, 5rem) clamp(4rem, 8vh, 6rem);
+}
+
+@media (min-width: 1000px) {
+  .sh-slices {
+    flex-direction: row;
+    height: 560px;
+  }
+}
+
+.sh-slice {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--sh-bone) 14%, transparent);
+  border-radius: 14px;
+  background: var(--sh-ink-2);
+  overflow: hidden;
+  padding: 1.4rem;
+  cursor: pointer;
+  transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.4s ease;
+}
+
+@media (min-width: 1000px) {
+  .sh-slice { flex: 1 1 0; }
+  .sh-slice.open { flex-grow: 3.2; }
+}
+
+.sh-slice.open {
+  border-color: color-mix(in srgb, var(--sh-orange) 60%, transparent);
+  background: linear-gradient(170deg, var(--sh-ink-2), color-mix(in srgb, var(--sh-orange) 12%, var(--sh-ink-2)));
+}
+
+.sh-slice img {
+  width: 38px;
+  height: 38px;
+  mix-blend-mode: screen;
+}
+
+.sh-slice h2 {
+  font-family: var(--sh-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 1.35rem;
+  color: var(--sh-bone);
+  margin: 0.8rem 0 0.4rem;
+}
+
+@media (min-width: 1000px) {
+  .sh-slice h2 {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-size: 1.5rem;
+    margin: 1rem 0 0;
+    transition: opacity 0.3s ease;
+  }
+  .sh-slice.open h2 {
+    writing-mode: horizontal-tb;
+    rotate: none;
+    margin: 0.8rem 0 0.4rem;
+  }
+}
+
+.sh-slice .pitch {
+  color: var(--sh-orange);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.sh-slice .detail {
+  opacity: 0;
+  transition: opacity 0.4s ease 0.15s;
+}
+
+.sh-slice.open .detail { opacity: 1; }
+
+.sh-slice ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.sh-slice li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--sh-bone) 75%, var(--sh-taupe));
+}
+
+.sh-slice li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  background: var(--sh-orange);
+}
+
+.sh-slice .tools {
+  margin-top: 1rem;
+  font-family: var(--sh-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sh-taupe);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-slice {
+    transition: none !important;
+  }
+}

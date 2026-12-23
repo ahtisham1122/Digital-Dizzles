@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sayed Hamza, Video Editor &amp; Motion Designer</title>
+  <meta name="description" content="Cinematic edits, motion design and AI-driven video for brands. Scroll the reel." />
+  <link rel="icon" href="assets/img/icon-play.png" />
+  <link rel="stylesheet" href="css/global/variables.css" />
+  <link rel="stylesheet" href="css/global/base.css" />
+  <link rel="stylesheet" href="css/global/typography.css" />
+  <link rel="stylesheet" href="css/global/navbar.css" />
+  <link rel="stylesheet" href="css/global/footer.css" />
+  <link rel="stylesheet" href="css/global/cursor.css" />
+  <link rel="stylesheet" href="css/pages/home.css" />
+  <link rel="stylesheet" href="css/pages/home-hero.css" />
+  <link rel="stylesheet" href="css/pages/loader.css" />
+</head>
+<body>
+<div id="site-loader" aria-hidden="true">
+  <div class="sh-loader-room-glow"></div>
+  <div class="sh-loader-monitor-wrap">
+    <div class="sh-loader-monitor">
+      <div class="sh-loader-screen">
+
+        <div class="sh-loader-hud">
+          <div class="sh-loader-hud-grid"></div>
+          <div class="sh-loader-searchbox"></div>
+          <div class="sh-loader-win-dots"><span></span><span></span><span></span></div>
+          <div class="sh-loader-corner tl"></div>
+          <div class="sh-loader-corner br"></div>
+          <div class="sh-loader-tick-col"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="sh-loader-dot-row">···························</div>
+        </div>
+
+        <div class="sh-loader-content">
+          <div class="sh-loader-title-row">
+            <div>
+              <h1>RENDERING HAMZAEDIT<span class="sh-loader-dots"><span>.</span><span>.</span><span>.</span></span></h1>
+              <div class="sh-loader-stats-line">
+                portfolio.mp4
+                <span class="sh-loader-pct-big" id="loaderPctBig">0%</span>
+              </div>
+            </div>
+            <div class="sh-loader-film-icon">
+              <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <rect x="4" y="6" width="40" height="36" rx="4" fill="rgba(0,0,0,.22)" />
+                <rect x="7" y="9" width="4" height="4" rx="1" fill="#ffd9c0" />
+                <rect x="7" y="17" width="4" height="4" rx="1" fill="#ffd9c0" />
+                <rect x="7" y="25" width="4" height="4" rx="1" fill="#ffd9c0" />
+                <rect x="7" y="33" width="4" height="4" rx="1" fill="#ffd9c0" />
+                <rect x="37" y="9" width="4" height="4" rx="1" fill="#ffd9c0" />
+                <rect x="37" y="17" width="4" height="4" rx="1" fill="#ffd9c0" />
+                <rect x="37" y="25" width="4" height="4" rx="1" fill="#ffd9c0" />
+                <rect x="37" y="33" width="4" height="4" rx="1" fill="#ffd9c0" />
+                <path d="M20 16 L32 24 L20 32 Z" fill="#1c1210" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="sh-loader-bar-track">
+            <div class="sh-loader-bar-fill" id="loaderBarFill"></div>
+          </div>
+
+          <div class="sh-loader-meta-row">
+            <span>FRAMES: <b id="loaderFrames">0/2400</b></span>
+            <span>EST. TIME: <b id="loaderEst">0:03</b></span>
+          </div>
+
+          <div class="sh-loader-timeline">
+            <div class="sh-loader-ruler" id="loaderRuler"></div>
+            <div class="sh-loader-playhead start"></div>
+            <div class="sh-loader-playhead end" id="loaderPlayhead"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="sh-loader-stand-neck"></div>
+    <div class="sh-loader-stand-base"></div>
+  </div>
+</div>
+<noscript><style>#site-loader { display: none !important; }</style></noscript>
+<script>
+  (function () {
+    "use strict";
+    var loader = document.getElementById("site-loader");
+    if (!loader) return;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // A manual reload of the homepage should always replay the loader.
+    // Only an in-session navigation that lands back on "/" without a
+    // reload (clicked a link elsewhere, then clicked the logo/back) skips
+    // it via the sessionStorage flag below.
+    var isReload = false;
+    try {
+      var navEntries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+      if (navEntries && navEntries[0]) {
+        isReload = navEntries[0].type === "reload";
+      } else if (performance.navigation) {
+        isReload = performance.navigation.type === 1;
+      }
+    } catch (e) {}
+
+    var seen = false;
+    try { seen = sessionStorage.getItem("sh-loader-seen") === "1"; } catch (e) {}
+
+    if (reduced || (seen && !isReload)) {
+      loader.parentNode.removeChild(loader);
+    } else {
+      try { sessionStorage.setItem("sh-loader-seen", "1"); } catch (e) {}
+      document.documentElement.classList.add("sh-loading");
+    }
+  })();
+</script>
+<main class="sh-page" id="top">
+
+  <!-- include:navbar -->
+  <header class="sh-nav">
+    <a class="sh-nav-mark" href="index.html" aria-label="Sayed Hamza, home"><span class="tri" aria-hidden="true"></span>SH</a>
+    <div class="sh-nav-actions">
+      <button class="sh-nav-sound" id="sh-sound-toggle" type="button" aria-pressed="false" aria-label="Play background music">
+        <svg class="ico on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <svg class="ico off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+      <audio id="sh-bg-audio" src="assets/audio/hamziedits-portfolio.mp3" loop preload="auto"></audio>
+      <a class="sh-nav-talk" href="contact.html">
+        <span>Let&#39;s Talk</span>
+        <svg class="sh-nav-talk-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+      <button class="sh-nav-toggle" type="button" aria-expanded="false" aria-controls="sh-nav-overlay">
+        <span class="sh-nav-toggle-label">Menu</span>
+        <span class="sh-nav-toggle-icon" aria-hidden="true"><span class="bar bar1"></span><span class="bar bar2"></span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="sh-nav-overlay" id="sh-nav-overlay" aria-hidden="true">
+    <nav class="sh-nav-overlay-list" aria-label="Site">
+      <a class="sh-nav-overlay-link" href="projects.html" data-text="Projects">
+        <span class="sh-nav-overlay-item">
+          <span class="sh-nav-overlay-num">01</span>
+          <span class="sh-nav-overlay-text">Projects</span>
+        </span>
+        <span class="sh-nav-overlay-marquee" aria-hidden="true"><span class="sh-nav-overlay-marquee-track" style="animation-duration:46s"><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Visual Stories</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span></span></span>
+      </a>
+      <a class="sh-nav-overlay-link" href="services.html" data-text="Services">
+        <span class="sh-nav-overlay-item">
+          <span class="sh-nav-overlay-num">02</span>
+          <span class="sh-nav-overlay-text">Services</span>
+        </span>
+        <span class="sh-nav-overlay-marquee" aria-hidden="true"><span class="sh-nav-overlay-marquee-track" style="animation-duration:62s"><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Crafted Cuts Process</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span></span></span>
+      </a>
+      <a class="sh-nav-overlay-link" href="about.html" data-text="About">
+        <span class="sh-nav-overlay-item">
+          <span class="sh-nav-overlay-num">03</span>
+          <span class="sh-nav-overlay-text">About</span>
+        </span>
+        <span class="sh-nav-overlay-marquee" aria-hidden="true"><span class="sh-nav-overlay-marquee-track" style="animation-duration:67s"><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Meet The Artist Itself</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span></span></span>
+      </a>
+      <a class="sh-nav-overlay-link" href="testimonials.html" data-text="Reviews">
+        <span class="sh-nav-overlay-item">
+          <span class="sh-nav-overlay-num">04</span>
+          <span class="sh-nav-overlay-text">Reviews</span>
+        </span>
+        <span class="sh-nav-overlay-marquee" aria-hidden="true"><span class="sh-nav-overlay-marquee-track" style="animation-duration:49s"><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Client Feedback</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span></span></span>
+      </a>
+      <a class="sh-nav-overlay-link" href="blog.html" data-text="Blog">
+        <span class="sh-nav-overlay-item">
+          <span class="sh-nav-overlay-num">05</span>
+          <span class="sh-nav-overlay-text">Blog</span>
+        </span>
+        <span class="sh-nav-overlay-marquee" aria-hidden="true"><span class="sh-nav-overlay-marquee-track" style="animation-duration:46s"><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editor&#39;s Notes</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span></span></span>
+      </a>
+      <a class="sh-nav-overlay-link" href="contact.html" data-text="Contact">
+        <span class="sh-nav-overlay-item">
+          <span class="sh-nav-overlay-num">06</span>
+          <span class="sh-nav-overlay-text">Contact</span>
+        </span>
+        <span class="sh-nav-overlay-marquee" aria-hidden="true"><span class="sh-nav-overlay-marquee-track" style="animation-duration:41s"><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Let&#39;s Create</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span></span></span>
+      </a>
+      <a class="sh-nav-overlay-link" href="game.html" data-text="Play">
+        <span class="sh-nav-overlay-item">
+          <span class="sh-nav-overlay-num">07</span>
+          <span class="sh-nav-overlay-text">Play</span>
+        </span>
+        <span class="sh-nav-overlay-marquee" aria-hidden="true"><span class="sh-nav-overlay-marquee-track" style="animation-duration:57s"><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span><span class="sh-nav-overlay-marquee-item">Editors Playground</span><span class="sh-nav-overlay-marquee-arrow"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 001.06 0l7.22-7.22v5.69a.75.75 0 001.5 0v-7.5a.75.75 0 00-.75-.75h-7.5a.75.75 0 000 1.5h5.69l-7.22 7.22a.75.75 0 000 1.06z" clip-rule="evenodd" /></svg></span></span></span>
+      </a>
+    </nav>
+    <div class="sh-nav-overlay-foot">
+      <span class="sh-nav-overlay-copy">&copy; 2026 Sayed Hamza. All rights reserved.</span>
+      <div class="sh-nav-overlay-socials">
+        <a href="https://www.linkedin.com/in/its-hamza-sh/" rel="noreferrer" target="_blank" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.48H3.56V21h3.38V8.48zM5.25 3a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 21h-3.37v-6.4c0-1.53-.03-3.5-2.13-3.5-2.14 0-2.47 1.67-2.47 3.39V21h-3.37V8.48h3.24v1.71h.05c.45-.85 1.56-1.75 3.2-1.75 3.42 0 4.05 2.25 4.05 5.17V21z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/its.hamzi__/" rel="noreferrer" target="_blank" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6" /><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.6" /><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" /></svg>
+        </a>
+        <a href="https://www.upwork.com/freelancers/~01e58a3918e4ce6faf?mp_source=share" rel="noreferrer" target="_blank" aria-label="Upwork">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.6" /><text x="12" y="15.3" text-anchor="middle" font-size="8" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="currentColor">Up</text></svg>
+        </a>
+      </div>
+      <div class="sh-nav-overlay-foot-links">
+        <a href="blog.html">Blog</a>
+        <a class="sh-email-cta" href="mailto:info@hamziedits.com">info@hamziedits.com</a>
+      </div>
+    </div>
+  </div>
+  <!-- /include:navbar -->
+
+  <div class="sh-cursor" id="sh-cursor" aria-hidden="true">
+    <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span>
+  </div>
+
+  <!-- ============ scroll-scrub journey (one continuous video, four beats) ============ -->
+  <section class="scrub-journey" data-scrub>
+    <div class="scrub-sticky">
+      <video muted playsinline preload="auto" poster="assets/home-video/main-video-2-poster.png"
+             data-mobile="assets/home-video/main-video-2.mp4" data-desktop="assets/home-video/main-video-2.mp4"></video>
+      <div class="scrub-veil"></div>
+
+      <div class="scrub-beat" data-beat="0" style="--beat-bg: url('assets/home-video/main-video-2-poster.png')">
+        <div class="scrub-copy">
+          <p class="kicker">Video editor, motion designer</p>
+          <h1>Sayed Hamza</h1>
+          <p>I cut stories for brands that need attention held, not begged for.</p>
+          <div class="tags"><span>Islamabad, PK</span><span>4+ years</span></div>
+        </div>
+        <p class="scrub-label"><i>●</i> 01 / Open</p>
+      </div>
+
+      <div class="scrub-beat right" data-beat="1" style="--beat-bg: url('assets/home-video/main-video-2-poster.png')">
+        <div class="scrub-copy">
+          <h2>Cut with intent</h2>
+          <p>Every frame earns its place. Premiere and Resolve craft, from raw rushes to the final grade.</p>
+          <div class="tags"><span>Premiere Pro</span><span>DaVinci Resolve</span></div>
+        </div>
+        <p class="scrub-label"><i>●</i> 02 / Cut</p>
+      </div>
+
+      <div class="scrub-beat" data-beat="2" style="--beat-bg: url('assets/home-video/main-video-2-poster.png')">
+        <div class="scrub-copy">
+          <h2>Motion that sells</h2>
+          <p>After Effects expressions, spring physics pop-ups and AI pipelines built on Higgsfield, Kling and Runway.</p>
+          <div class="tags"><span>After Effects</span><span>AI video</span></div>
+        </div>
+        <p class="scrub-label"><i>●</i> 03 / Move</p>
+      </div>
+
+      <div class="scrub-beat right" data-beat="3" style="--beat-bg: url('assets/home-video/main-video-2-poster.png')">
+        <div class="scrub-copy">
+          <h2>Press play on your project</h2>
+          <p>One editor from first cut to color and sound. Tell me what you are making.</p>
+          <a class="sh-vf-cta" href="contact.html">
+            <span class="k k1" aria-hidden="true"></span><span class="k k2" aria-hidden="true"></span>
+            <span class="k k3" aria-hidden="true"></span><span class="k k4" aria-hidden="true"></span>
+            <span class="rec" aria-hidden="true"></span>Book a call
+          </a>
+        </div>
+        <p class="scrub-label"><i>●</i> 04 / Deliver</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ selected work deck ============ -->
+  <section class="sh-section" id="work" aria-label="Selected work">
+    <div class="sh-work-head">
+      <h2 class="sh-h2">Selected work</h2>
+      <div class="sh-work-head-right">
+        <p class="sh-mono" style="color: var(--sh-taupe)">2023 to 2026 // campaigns, UGC, concept films</p>
+        <div class="sh-deck-nav">
+          <button type="button" class="sh-deck-btn" id="deck-prev" aria-label="Scroll work deck left">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+          <button type="button" class="sh-deck-btn" id="deck-next" aria-label="Scroll work deck right">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="sh-deck-rail" id="deck-rail">
+      <div class="sh-deck" id="deck">
+        <article class="sh-card">
+          <img alt="Graduation Couture, Marlas Fashions" loading="lazy" src="assets/img/work-fashion.png" />
+          <span class="sh-card-tc">00:02:14:08</span>
+          <div class="sh-card-meta">
+            <h3 class="sh-card-title">Graduation Couture</h3>
+            <p class="sh-card-role">Marlas Fashions · AI campaign film, prompt design and edit</p>
+            <p class="sh-mono" style="color: var(--sh-orange)">Higgsfield, Runway</p>
+          </div>
+        </article>
+        <article class="sh-card">
+          <img alt="Glow Protocol, Herbex-C" loading="lazy" src="assets/img/work-skincare.png" />
+          <span class="sh-card-tc">00:00:47:19</span>
+          <div class="sh-card-meta">
+            <h3 class="sh-card-title">Glow Protocol</h3>
+            <p class="sh-card-role">Herbex-C Skincare · UGC and product showcase, AI avatars</p>
+            <p class="sh-mono" style="color: var(--sh-orange)">Higgsfield</p>
+          </div>
+        </article>
+        <article class="sh-card">
+          <img alt="Street Signal, Wally" loading="lazy" src="assets/img/work-ooh.png" />
+          <span class="sh-card-tc">00:01:32:04</span>
+          <div class="sh-card-meta">
+            <h3 class="sh-card-title">Street Signal</h3>
+            <p class="sh-card-role">Wally, digital valet and OOH · Hero video, location cards, GEO film</p>
+            <p class="sh-mono" style="color: var(--sh-orange)">Kling, After Effects</p>
+          </div>
+        </article>
+        <article class="sh-card">
+          <img alt="Model S, Mapped" loading="lazy" src="assets/img/work-tesla.png" />
+          <span class="sh-card-tc">00:01:05:22</span>
+          <div class="sh-card-meta">
+            <h3 class="sh-card-title">Model S, Mapped</h3>
+            <p class="sh-card-role">Concept film · Projection-mapping concept, NYC installation</p>
+            <p class="sh-mono" style="color: var(--sh-orange)">AI video generation</p>
+          </div>
+        </article>
+        <article class="sh-card">
+          <img alt="ChaiCon Stage" loading="lazy" src="assets/img/work-event.png" />
+          <span class="sh-card-tc">00:03:41:11</span>
+          <div class="sh-card-meta">
+            <h3 class="sh-card-title">ChaiCon Stage</h3>
+            <p class="sh-card-role">Azad Chaiwala · Event and social content, Karachi and Lahore</p>
+            <p class="sh-mono" style="color: var(--sh-orange)">Premiere Pro</p>
+          </div>
+        </article>
+        <article class="sh-card">
+          <img alt="Signal North, SCO" loading="lazy" src="assets/img/work-sco.png" />
+          <span class="sh-card-tc">00:02:58:16</span>
+          <div class="sh-card-meta">
+            <h3 class="sh-card-title">Signal North</h3>
+            <p class="sh-card-role">SCO campaign · Campaign edit and delivery, Digital Dizzles</p>
+            <p class="sh-mono" style="color: var(--sh-orange)">Premiere Pro, Resolve</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ logo strip ============ -->
+  <section class="sh-logos" aria-label="Tools and collaborators">
+    <div class="sh-logos-row sh-logos-base" aria-hidden="true">
+      <div class="sh-logos-track">
+        <img alt="Client and tool logos" src="assets/strip/Artboard_1.svg" />
+        <img alt="Client and tool logos" src="assets/strip/Artboard_1.svg" />
+      </div>
+    </div>
+    <div class="sh-logos-row sh-logos-spot" aria-hidden="true">
+      <div class="sh-logos-track">
+        <img alt="Client and tool logos" src="assets/strip/Artboard_2.svg" />
+        <img alt="Client and tool logos" src="assets/strip/Artboard_2.svg" />
+      </div>
+    </div>
+  </section>
+  <section class="sh-logos sh-logos-reverse" aria-label="Tools and collaborators">
+    <div class="sh-logos-row sh-logos-base" aria-hidden="true">
+      <div class="sh-logos-track">
+        <img alt="Client and tool logos" src="assets/strip/Artboard_1.svg" />
+        <img alt="Client and tool logos" src="assets/strip/Artboard_1.svg" />
+      </div>
+    </div>
+    <div class="sh-logos-row sh-logos-spot" aria-hidden="true">
+      <div class="sh-logos-track">
+        <img alt="Client and tool logos" src="assets/strip/Artboard_2.svg" />
+        <img alt="Client and tool logos" src="assets/strip/Artboard_2.svg" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ about ============ -->
+  <section class="sh-section" id="about" aria-label="About">
+    <div class="sh-plate" style="background-image: url(assets/img/plate-grain.png)"></div>
+    <div style="position: relative">
+      <p class="sh-eyebrow" style="margin-bottom: 1.5rem">About</p>
+      <div class="sh-about-grid">
+        <div>
+          <h2 class="sh-h2" style="margin-bottom: 1.75rem">I edit stories and build motion.</h2>
+          <p class="sh-body-copy">I am a video editor and motion designer from Islamabad working across fashion, skincare and advertising technology. My cut lives in Premiere and Resolve; my motion lives in After Effects expressions and spring physics; my pipeline runs AI video generation daily, from prompt to final grade.</p>
+          <p class="sh-body-copy" style="margin-top: 1rem">Four years in, I have shipped campaign films, UGC systems and event content for brands like Marlas Fashions, Herbex-C, Wally and SCO, managing multiple client timelines at once.</p>
+          <div class="sh-icon-strip" aria-hidden="true">
+            <img alt="" src="assets/img/icon-blade.png" /><img alt="" src="assets/img/icon-keyframe.png" />
+            <img alt="" src="assets/img/icon-play.png" /><img alt="" src="assets/img/icon-wave.png" />
+            <img alt="" src="assets/img/icon-wheel.png" /><img alt="" src="assets/img/icon-node.png" />
+          </div>
+          <div class="sh-resume">
+            <a class="sh-resume-view" href="assets/Sayed-Hamza-Resume.pdf" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M14 3v5h5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg>
+              <span>View R&eacute;sum&eacute;</span>
+            </a>
+            <a class="sh-resume-download" href="assets/Sayed-Hamza-Resume.pdf" download="Sayed-Hamza-Resume.pdf" aria-label="Download r&eacute;sum&eacute;">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M5 19h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="sh-portrait-frame">
+          <img alt="Sayed Hamza wearing headphones in an orange studio" src="assets/img/hamza-portrait.png" />
+          <span class="b b1" aria-hidden="true"></span><span class="b b2" aria-hidden="true"></span>
+          <span class="b b3" aria-hidden="true"></span><span class="b b4" aria-hidden="true"></span>
+        </div>
+        <div class="sh-tool-rail" aria-label="Tools">
+          <span class="on">Premiere Pro</span><span class="on">After Effects</span><span class="on">DaVinci Resolve</span>
+          <span>Photoshop</span><span class="on">Higgsfield</span><span>Kling</span><span>Runway</span><span>Pika</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ services gravity ============ -->
+  <section class="sh-section sh-gravity-section" id="services" aria-label="Services and clients">
+    <div class="sh-gravity-wrap">
+      <div class="sh-gravity-intro">
+        <p class="sh-gravity-tc"><i aria-hidden="true"></i>TC 01:23:45:12</p>
+        <h2 class="sh-h2">What I do<br />Services</h2>
+        <p class="sh-gravity-copy">I combine creativity and technology to craft visuals that tell stories, build brands, and leave a lasting impact.</p>
+        <a class="sh-gravity-cta" href="contact.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <span>Let's work together</span>
+        </a>
+        <span class="sh-gravity-mark" aria-hidden="true"></span>
+        <span class="sh-gravity-stripes" aria-hidden="true"></span>
+      </div>
+      <div class="sh-gravity-panel" id="gravity"></div>
+    </div>
+  </section>
+
+  <!-- ============ experience timeline ============ -->
+  <section class="sh-section" id="experience" aria-label="Experience">
+    <p class="sh-eyebrow" style="margin-bottom: 1.5rem">Experience</p>
+    <h2 class="sh-h2">Four years on the timeline</h2>
+    <div class="sh-track" id="xp-track">
+      <div class="sh-track-ticks" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+      <div class="sh-track-line"></div>
+      <div class="sh-playhead" id="xp-playhead" aria-hidden="true"></div>
+      <div class="sh-clips">
+        <article class="sh-clip">
+          <div class="tc"><span>00:00:00:00</span><span>2023 to 2024</span></div>
+          <h3>Azad Chaiwala Pvt Ltd</h3>
+          <p class="role">Video Editor</p>
+          <p>High-volume personal and business content across TikTok, YouTube and Instagram, plus ChaiCon event coverage.</p>
+        </article>
+        <article class="sh-clip">
+          <div class="tc"><span>00:02:18:14</span><span>2023 to 2024</span></div>
+          <h3>Google Developer Student Club</h3>
+          <p class="role">Video Editor and Team Lead</p>
+          <p>Led video content for MUST campus events, creating social media reels, event coverage and promotional content for student initiatives throughout the university.</p>
+        </article>
+        <article class="sh-clip">
+          <div class="tc"><span>00:04:12:10</span><span>2024 to 2025</span></div>
+          <h3>Digital Dizzles</h3>
+          <p class="role">Video Editor and COO</p>
+          <p>Ran production and operations. Delivered campaigns for SCO, Pakistan Army initiatives and Mirpur brands.</p>
+        </article>
+        <article class="sh-clip">
+          <div class="tc"><span>00:09:03:22</span><span>2025 to now</span></div>
+          <h3>Ishtudio Creative Studio</h3>
+          <p class="role">Video Editor</p>
+          <p>Client-ready edits from raw footage to final color and sound, with AI-assisted motion graphics in the pipeline.</p>
+        </article>
+        <article class="sh-clip">
+          <div class="tc"><span>00:13:45:06</span><span>Ongoing</span></div>
+          <h3>Independent</h3>
+          <p class="role">Editor and Motion Designer</p>
+          <p>AI campaign films and motion systems for Marlas Fashions, Herbex-C and Wally.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ testimonials ============ -->
+  <section class="sh-section sh-testi-section" aria-label="Testimonials">
+    <div class="sh-testi-dots" aria-hidden="true"></div>
+    <div class="sh-plate" style="background-image: url(assets/img/plate-grain.png)"></div>
+    <div style="position: relative">
+      <div class="sh-notes">
+        <div class="sh-testi-head">
+          <p class="sh-eyebrow" style="text-align: center">Testimonials</p>
+          <h2 class="sh-h2" style="text-align: center">Clients kept the cut</h2>
+        </div>
+        <figure class="sh-note n1">
+          <div class="tc"><span>00:00:00</span><span>00:00:07</span></div>
+          <blockquote>&ldquo;Hamza took one product photo and returned a campaign film we could ship the same week. The pacing sells it before the voiceover does.&rdquo;</blockquote>
+          <figcaption class="who"><img alt="" src="assets/img/face-1.png" /><div><b>Mahnoor A.</b><span>Brand lead, fashion retail</span></div></figcaption>
+        </figure>
+        <figure class="sh-note n2">
+          <div class="tc"><span>00:00:00</span><span>00:00:19</span></div>
+          <blockquote>&ldquo;Our skincare UGC finally looks native to the feed. He handles the AI avatars, the cut and the grade without us chasing anything.&rdquo;</blockquote>
+          <figcaption class="who"><img alt="" src="assets/img/face-2.png" /><div><b>Daniyal R.</b><span>Founder, skincare brand</span></div></figcaption>
+        </figure>
+        <figure class="sh-note n3 featured">
+          <div class="tc"><span>00:00:00</span><span>00:00:33</span></div>
+          <blockquote>&ldquo;The hero video and location cards he built became the visual system for our whole site. Dark, premium, exactly the brief.&rdquo;</blockquote>
+          <figcaption class="who"><img alt="" src="assets/img/face-3.png" /><div><b>Omar K.</b><span>Marketing director, OOH platform</span></div></figcaption>
+        </figure>
+        <figure class="sh-note n4">
+          <div class="tc"><span>00:00:00</span><span>00:00:51</span></div>
+          <blockquote>&ldquo;He edited daily content for two platforms for a year and never missed a slot. The channel grew because the cuts kept people watching.&rdquo;</blockquote>
+          <figcaption class="who"><img alt="" src="assets/img/face-4.png" /><div><b>Elena V.</b><span>Content manager, creator team</span></div></figcaption>
+        </figure>
+        <figure class="sh-note n5">
+          <div class="tc"><span>00:00:00</span><span>00:00:41</span></div>
+          <blockquote>&ldquo;Three days of raw event footage turned into a same-week recap that outperformed our paid spots. Fast and exactly on brand.&rdquo;</blockquote>
+          <figcaption class="who"><span class="initials" aria-hidden="true">ST</span><div><b>Sana T.</b><span>Marketing lead, ChaiCon</span></div></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="sh-section sh-faq-section" aria-label="Frequently asked questions">
+    <div class="sh-faq-dots" aria-hidden="true"></div>
+    <div class="sh-faq-frame" aria-hidden="true"></div>
+    <span class="sh-faq-tc tl" aria-hidden="true">00:00:15:23</span>
+    <span class="sh-faq-tc tr" aria-hidden="true">00:00:31:09</span>
+    <span class="sh-faq-tc bl" aria-hidden="true">00:00:15:23</span>
+    <span class="sh-faq-tc br" aria-hidden="true">00:00:31:09</span>
+    <span class="sh-faq-cross c1" aria-hidden="true"></span>
+    <span class="sh-faq-cross c2" aria-hidden="true"></span>
+    <span class="sh-faq-cross c3" aria-hidden="true"></span>
+    <span class="sh-faq-cross c4" aria-hidden="true"></span>
+    <span class="sh-faq-cross c5" aria-hidden="true"></span>
+    <span class="sh-faq-cross c6" aria-hidden="true"></span>
+    <div class="sh-faq-grid">
+      <div>
+        <h2 class="sh-h2">Answers before we start.</h2>
+        <p class="sh-faq-sub sh-mono">Your project queries, resolved. Let&#39;s collaborate.</p>
+      </div>
+      <div class="sh-bubbles" id="faq">
+        <div class="sh-bubble bone">
+          <button type="button">How fast is a first cut?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="a"><div><p>Short-form and UGC usually land within 48 hours. Campaign films and motion-heavy pieces take three to five days depending on the brief.</p></div></div>
+        </div>
+        <div class="sh-bubble char">
+          <button type="button">What about revisions?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="a"><div><p>Two structured revision rounds are included on every project. Beyond that we scope changes honestly instead of burying them in the invoice.</p></div></div>
+        </div>
+        <div class="sh-bubble bone">
+          <button type="button">Can I provide my own footage?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="a"><div><p>Always. Send raw footage or brand assets and I will cut around what you already have instead of starting from scratch.</p></div></div>
+        </div>
+        <div class="sh-bubble hot">
+          <button type="button">Do you work with AI video?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="a"><div><p>Yes, daily. Higgsfield, Kling, Runway and Pika sit inside my pipeline next to Premiere and After Effects, from prompt design to final grade.</p></div></div>
+        </div>
+        <div class="sh-bubble char">
+          <button type="button">Which formats do you deliver?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="a"><div><p>Everything from 9:16 reels to 16:9 campaign masters, with per-platform exports, captions and thumbnails included in delivery.</p></div></div>
+        </div>
+        <div class="sh-bubble char">
+          <button type="button">What about project archives?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="a"><div><p>Raw files and project archives are kept for 90 days after delivery, so revisits and reversions do not mean reshooting.</p></div></div>
+        </div>
+        <div class="sh-bubble bone open">
+          <button type="button">Do you handle color and sound?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="a"><div><p>Color grading in DaVinci Resolve and a clean stereo mix are part of every delivery, not an upsell.</p></div></div>
+        </div>
+        <div class="sh-bubble char">
+          <button type="button">How do we start?<span class="plus" aria-hidden="true">+</span></button>
+          <div class="a"><div><p>Book a call or send a brief by email. You get a scoped plan with timeline and cost within one working day.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ footer ============ -->
+  <!-- include:footer -->
+  <footer class="sh-ftr" aria-label="Contact">
+    <div class="sh-ftr-ruler" id="ftrRuler" aria-hidden="true"></div>
+
+    <div class="sh-ftr-inner">
+
+      <!-- EYES + CTA -->
+      <div class="sh-ftr-eyes-block">
+        <div class="sh-ftr-eyes" id="ftrEyes">
+          <div class="sh-ftr-eye"><div class="sh-ftr-iris"><div class="sh-ftr-pupil"></div></div></div>
+          <div class="sh-ftr-eye"><div class="sh-ftr-iris"><div class="sh-ftr-pupil"></div></div></div>
+        </div>
+        <div class="sh-ftr-eyes-label" id="ftrEyesLabel">Don&#39;t just watch</div>
+
+        <div class="sh-ftr-cta">
+          <div class="sh-ftr-tc">TC <b>01:23:45:12</b> &mdash; FINAL CUT PENDING</div>
+          <h2>Press <span class="sh-ftr-accent">play</span> on<br />your project.</h2>
+          <a class="sh-ftr-btn" href="contact.html">
+            BOOK A CALL <span class="sh-ftr-arrow">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- LINK COLUMNS -->
+      <div class="sh-ftr-cols">
+        <div class="sh-ftr-brand">
+          <div class="sh-ftr-logo">SAYED<span> HAMZA</span></div>
+          <p>Video editor &amp; motion designer. Cinematic edits, motion design and AI-driven video for brands. Islamabad, PK.</p>
+        </div>
+        <div class="sh-ftr-col">
+          <h4>Menu</h4>
+          <a href="projects.html">Projects</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="game.html">Playground</a>
+        </div>
+        <div class="sh-ftr-col">
+          <h4>Studio</h4>
+          <a href="testimonials.html">Reviews</a>
+          <a href="blog.html">Editor&#39;s Notes</a>
+          <a href="contact.html">Contact &amp; Brief</a>
+        </div>
+        <div class="sh-ftr-col">
+          <h4>Pipeline</h4>
+          <a href="services.html">Premiere &middot; Resolve</a>
+          <a href="services.html">After Effects</a>
+          <a href="services.html">AI Video</a>
+        </div>
+      </div>
+
+      <!-- ICON STRIP -->
+      <div class="sh-ftr-icons">
+        <div class="sh-ftr-fic blade" title="Cut">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M14 44 L44 12 q6-4 8 0 t-2 8 L22 50 q-6 3-9 0 t1-6 Z" fill="#e8b23f" />
+            <circle cx="20" cy="45" r="3.4" fill="#141010" />
+          </svg>
+        </div>
+        <div class="sh-ftr-fic key" title="Keyframe">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="11" y="11" width="42" height="42" rx="7" transform="rotate(45 32 32)" fill="#b78bd4" />
+            <rect x="24" y="24" width="16" height="16" rx="3" transform="rotate(45 32 32)" fill="#141010" />
+          </svg>
+        </div>
+        <div class="sh-ftr-fic play" title="Play">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="26" fill="#ff5a1f" />
+            <path class="tri" d="M26 20 L46 32 L26 44 Z" fill="#141010" />
+          </svg>
+        </div>
+        <div class="sh-ftr-fic wave" title="Sound">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect class="bar" x="8" y="24" width="7" height="16" rx="3.5" fill="#5fb8a5" />
+            <rect class="bar" x="19" y="14" width="7" height="36" rx="3.5" fill="#5fb8a5" />
+            <rect class="bar" x="30" y="6" width="7" height="52" rx="3.5" fill="#5fb8a5" />
+            <rect class="bar" x="41" y="17" width="7" height="30" rx="3.5" fill="#5fb8a5" />
+            <rect class="bar" x="52" y="26" width="7" height="12" rx="3.5" fill="#5fb8a5" />
+          </svg>
+        </div>
+        <div class="sh-ftr-fic wheel" title="Grade">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="#ff8a3c" stroke-width="9" stroke-dasharray="27 7" stroke-linecap="round" />
+            <circle cx="32" cy="32" r="9" fill="#efe6da" />
+          </svg>
+        </div>
+        <div class="sh-ftr-fic reel" title="Film">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="27" fill="#e05a4e" />
+            <circle cx="32" cy="32" r="6" fill="#141010" />
+            <circle cx="32" cy="14" r="5.5" fill="#141010" />
+            <circle cx="49" cy="26" r="5.5" fill="#141010" />
+            <circle cx="43" cy="46" r="5.5" fill="#141010" />
+            <circle cx="21" cy="46" r="5.5" fill="#141010" />
+            <circle cx="15" cy="26" r="5.5" fill="#141010" />
+          </svg>
+        </div>
+        <div class="sh-ftr-fic node" title="Pipeline">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M16 16 h14 v14 h-14 Z M34 34 h14 v14 h-14 Z" fill="#8fbf6f" rx="4" />
+            <path d="M30 23 h11 M41 23 v11" stroke="#8fbf6f" stroke-width="5" stroke-linecap="round" fill="none" />
+            <rect x="15" y="15" width="16" height="16" rx="5" fill="#8fbf6f" />
+            <rect x="33" y="33" width="16" height="16" rx="5" fill="#8fbf6f" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- BOTTOM BAR -->
+      <div class="sh-ftr-bottom">
+        <div class="sh-ftr-status"><span class="sh-ftr-rec"></span> BOOKING PROJECTS FOR 2026</div>
+        <div>&copy; 2026 SAYED HAMZA &mdash; CUT, GRADED, DELIVERED</div>
+        <div class="sh-ftr-socials">
+          <a href="https://www.linkedin.com/in/its-hamza-sh/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <a href="https://www.instagram.com/its.hamzi__/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+          <a href="https://www.upwork.com/freelancers/~01e58a3918e4ce6faf?mp_source=share" target="_blank" rel="noopener noreferrer">UPWORK</a>
+        </div>
+      </div>
+
+      <button type="button" class="sh-ftr-top" id="ftrTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+
+    </div>
+  </footer>
+  <!-- /include:footer -->
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js" defer></script>
+<script src="js/global/cursor.js" defer></script>
+<script src="js/global/email-decode.js" defer></script>
+<script src="js/global/nav.js" defer></script>
+<script src="js/global/footer.js" defer></script>
+<script src="js/pages/home-scrub.js" defer></script>
+<script src="js/pages/home.js" defer></script>
+<script src="js/pages/loader.js" defer></script>
+</body>
+</html>
