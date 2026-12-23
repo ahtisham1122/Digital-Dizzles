@@ -10,16 +10,19 @@ Portfolio site for a creative agency in Mirpur. It is uploaded to shared hosting
 - `design/` holds the first approved pictures (layout reference only). "Version 2 direction" below wins wherever they disagree.
 
 ## Where things are
-- `js/data.js`: all videos (`types`, `videos`, Cloudinary helper `cloud()`) and the team. Most updates only need this file.
+- `js/data.js`: all videos (`types`, `videos`, helpers `cloud()` for Cloudinary and `local()` for our own files) and the team.
+  Most updates only need this file. Videos are vertical unless marked `wide: true`.
 - There is no single-project page: clicking a video on Work plays it in a pop-up.
 - `css/style.css`: all styles, with a contents list at the top.
 - `js/main.js`: shared by every page. The other files in `js/` belong to the page with the same name (`home.js` is for `index.html`).
 - The nav and footer are copied into each HTML page. Change them in every page.
-- `videos/hero.mp4` is one video cut to the logo shape. Replacing it means making a new mosaic
-  with the same layout as `images/hero-mosaic.jpg` (1508 x 1020).
+- `videos/hero.mp4` is a 1920x1080 loop of finished client clips (no sound, under 6 MB), shown inside the D shape.
+  `images/hero.jpg` is its first frame. Avoid clips with captions or large text.
+- `source-videos/` holds the original downloads. It is never uploaded.
 
 ## Videos
-MP4 (H.264). Previews go in `videos/previews/`: about 5 seconds, no sound, under 1 MB.
+MP4 (H.264, AAC), up to 1080p, faststart, under 40 MB. Previews go in `videos/previews/`: about 5 seconds, no sound,
+under 1 MB. Covers go in `images/name.jpg`, under 250 KB.
 
 ## Before launch
 - Add the team photos named in `js/data.js` to `images/team/` and the office photos to `images/office/` (office-1 to office-4.jpg). Missing team photos show `dummy.svg`.
@@ -61,8 +64,7 @@ plain HTML, CSS and JavaScript, the simplest code, no over-engineering.
 - Services (services.html): all 8 services (Video editing, Product shoots, Social media, Graphic design, Websites,
   Apps, AI automation, Marketing). Each has a picture, short explanation, what is included (marked CONFIRM until
   approved), a link to related work and a "WhatsApp us" button. Jump buttons at the top. Every Services link points here.
-- Work (work.html): heading "Our work". Category buttons always visible; 3D cards above them; video wall inside.
-  project.html stays the single-project page.
+- Work (work.html): heading "Our work". Filter buttons for the seven video types; each video in its real shape.
 - Team (team.html): who we are, a group photo, then every member with photo, name, role, short intro, skills and
   links to their work. Optional team fields in data.js: intro, skills, projects; leave out anything empty.
   Until real photos arrive, show initials on a dark panel.
@@ -70,7 +72,7 @@ plain HTML, CSS and JavaScript, the simplest code, no over-engineering.
 
 ### 5. Motion
 - One main motion per page; everything else calm. Home: the D and the scroll through it. Services: the picture
-  changes as you move through the services. Work: 3D cards and video previews. Team: photo appears on hover
+  changes as you move through the services. Work: video previews. Team: photo appears on hover
   (shown normally on phones). Contact: none.
 - Motion never hides text, delays the page or makes it harder to use. Respect prefers-reduced-motion.
 

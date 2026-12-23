@@ -10,7 +10,7 @@ typeCards.innerHTML = Object.keys(types).map((id) => {
       <div class="type-info">
         <h3>${types[id].name}</h3>
         <p>${types[id].text}</p>
-        <span>${list.length} videos</span>
+        <span>${list.length} ${list.length === 1 ? "video" : "videos"}</span>
       </div>
     </a>`;
 }).join("");
@@ -54,17 +54,3 @@ addEventListener("scroll", requestZoom, { passive: true });
 addEventListener("resize", requestZoom);
 zoomHero();
 
-
-// ----- Showreel -----
-const showreel = document.querySelector(".showreel");
-const showreelVideo = showreel.querySelector("video");
-
-document.querySelector(".hero-button").addEventListener("click", () => {
-  showreel.showModal();
-  showreelVideo.play().catch(() => {});
-});
-showreel.querySelector("button").addEventListener("click", () => showreel.close());
-showreel.addEventListener("click", (event) => {
-  if (event.target === showreel) showreel.close(); // click outside the video
-});
-showreel.addEventListener("close", () => showreelVideo.pause());

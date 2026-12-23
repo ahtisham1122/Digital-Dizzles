@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <!-- Marketing: results growing towards a target. Made in code; calm motion only. -->
+  <style>
+    * { transform-box: fill-box; }
+
+    .bar { transform-origin: bottom; animation: grow 7s ease-in-out infinite; }
+    .trend { stroke-dasharray: 620; animation: trend 7s ease-in-out infinite; }
+    .arrow { opacity: 0; animation: arrow 7s ease-in-out infinite; }
+    .ring { transform-origin: center; animation: ring 7s ease-in-out infinite; }
+    @keyframes grow { 0% { transform: scaleY(.15); } 40%, 88% { transform: scaleY(1); } 100% { transform: scaleY(.15); } }
+    @keyframes trend { 0%, 10% { stroke-dashoffset: 620; } 50%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 620; } }
+    @keyframes arrow { 0%, 45% { opacity: 0; } 52%, 88% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes ring { 0%, 48% { transform: scale(1); } 54% { transform: scale(1.08); } 60%, 100% { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .arrow { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#fb923c" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="#151516"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+
+  <!-- Target -->
+  <g class="ring">
+    <circle cx="610" cy="230" r="70" fill="none" stroke="#ffffff" stroke-width="3" opacity=".3"/>
+    <circle cx="610" cy="230" r="46" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55"/>
+    <circle cx="610" cy="230" r="22" fill="#fb923c"/>
+  </g>
+  <!-- Axes and bars -->
+  <path d="M120 180 V600 H690" fill="none" stroke="#4a4a4e" stroke-width="3"/>
+  <path d="M120 500 H690 M120 400 H690 M120 300 H690" stroke="#2a2a2c" stroke-width="2" stroke-dasharray="4 8"/>
+  <rect class="bar" style="animation-delay:0.00s" x="150" y="510" width="50" height="90" fill="#ffffff" opacity="0.2"/><rect class="bar" style="animation-delay:0.15s" x="230" y="470" width="50" height="130" fill="#ffffff" opacity="0.3"/><rect class="bar" style="animation-delay:0.30s" x="310" y="480" width="50" height="120" fill="#ffffff" opacity="0.4"/><rect class="bar" style="animation-delay:0.45s" x="390" y="410" width="50" height="190" fill="#ffffff" opacity="0.5"/><rect class="bar" style="animation-delay:0.60s" x="470" y="360" width="50" height="240" fill="#ffffff" opacity="0.6"/><rect class="bar" style="animation-delay:0.75s" x="550" y="280" width="50" height="320" fill="#fb923c" opacity="1.0"/>
+  <!-- Trend line to the target -->
+  <path class="trend" d="M175 480 L255 440 L335 455 L415 380 L495 330 L600 238" fill="none" stroke="#fb923c" stroke-width="6"/>
+  <path class="arrow" d="M572 236 L606 232 L596 264" fill="none" stroke="#fb923c" stroke-width="6"/>
+</svg>

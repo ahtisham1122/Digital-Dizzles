@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <!-- Social media: a post on a phone, with likes and notifications. Made in code; calm motion only. -->
+  <style>
+    * { transform-box: fill-box; }
+
+    .h { opacity: 0; animation: rise 6s ease-out infinite; }
+    .h2 { animation-delay: 2s; } .h3 { animation-delay: 4s; }
+    .note { opacity: 0; animation: note 6s ease-in-out infinite; }
+    .note2 { animation-delay: 3s; }
+    .like { transform-origin: center; animation: like 6s ease-in-out infinite; }
+    @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 12% { opacity: 1; } 70% { opacity: 0; transform: translateY(-260px); } 100% { opacity: 0; } }
+    @keyframes note { 0%, 100% { opacity: 0; transform: translateX(-12px); } 10%, 45% { opacity: 1; transform: translateX(0); } 55% { opacity: 0; } }
+    @keyframes like { 0%, 40%, 100% { fill: none; } 46%, 90% { fill: #f472b6; } }
+    @media (prefers-reduced-motion: reduce) { .note, .h1 { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#f472b6" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="#151516"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+
+  <!-- Phone -->
+  <rect x="280" y="160" width="250" height="480" fill="#0b0b0c" stroke="#4a4a4e" stroke-width="4"/>
+  <circle cx="310" cy="196" r="13" fill="#f472b6"/>
+  <rect x="332" y="186" width="90" height="9" fill="#ffffff"/>
+  <rect x="332" y="200" width="56" height="7" fill="#a9a9ad"/>
+  <rect x="294" y="224" width="222" height="222" fill="#1c1c1e"/>
+  <circle cx="440" cy="300" r="40" fill="#f472b6" opacity=".9"/>
+  <path d="M294 446 L370 360 L420 410 L460 375 L516 446 Z" fill="#ffffff" opacity=".22"/>
+  <path class="like" transform="translate(312 474) scale(.6)" d="M0 -6 C-6 -16 -22 -12 -20 2 C-18 12 -6 18 0 24 C6 18 18 12 20 2 C22 -12 6 -16 0 -6 Z" fill="none" stroke="#f472b6" stroke-width="4"/>
+  <rect x="336" y="466" width="20" height="16" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <path d="M372 466 L392 474 L372 482 Z" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <rect x="294" y="500" width="120" height="9" fill="#ffffff"/>
+  <rect x="294" y="518" width="200" height="7" fill="#a9a9ad"/>
+  <rect x="294" y="532" width="160" height="7" fill="#a9a9ad"/>
+  <rect x="294" y="580" width="222" height="40" fill="#1c1c1e"/>
+  <rect x="310" y="596" width="30" height="8" fill="#ffffff" opacity=".6"/><rect x="390" y="596" width="30" height="8" fill="#f472b6"/><rect x="470" y="596" width="30" height="8" fill="#ffffff" opacity=".6"/>
+  <!-- Notifications -->
+  <g class="note"><rect x="80" y="250" width="180" height="58" fill="#1c1c1e" stroke="#4a4a4e" stroke-width="2"/><circle cx="106" cy="279" r="11" fill="#f472b6"/><rect x="126" y="268" width="110" height="8" fill="#ffffff"/><rect x="126" y="284" width="70" height="6" fill="#a9a9ad"/></g>
+  <g class="note note2"><rect x="80" y="330" width="180" height="58" fill="#1c1c1e" stroke="#4a4a4e" stroke-width="2"/><circle cx="106" cy="359" r="11" fill="#ffffff"/><rect x="126" y="348" width="96" height="8" fill="#ffffff"/><rect x="126" y="364" width="80" height="6" fill="#a9a9ad"/></g>
+  <!-- Hearts -->
+  <g class="h h1"><path transform="translate(600 560) scale(1.2)" d="M0 -6 C-6 -16 -22 -12 -20 2 C-18 12 -6 18 0 24 C6 18 18 12 20 2 C22 -12 6 -16 0 -6 Z" fill="#f472b6"/></g><g class="h h2"><path transform="translate(650 590) scale(0.8)" d="M0 -6 C-6 -16 -22 -12 -20 2 C-18 12 -6 18 0 24 C6 18 18 12 20 2 C22 -12 6 -16 0 -6 Z" fill="#f472b6"/></g><g class="h h3"><path transform="translate(580 610) scale(0.9)" d="M0 -6 C-6 -16 -22 -12 -20 2 C-18 12 -6 18 0 24 C6 18 18 12 20 2 C22 -12 6 -16 0 -6 Z" fill="#f472b6"/></g>
+</svg>

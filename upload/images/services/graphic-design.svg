@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <!-- Graphic design: an artboard with shapes, a pen curve and colour swatches. Made in code; calm motion only. -->
+  <style>
+    * { transform-box: fill-box; }
+
+    .cursor { animation: cursor 7s ease-in-out infinite; }
+    .curve { stroke-dasharray: 700; animation: draw 7s ease-in-out infinite; }
+    .pick { animation: pick 7s steps(1) infinite; }
+    @keyframes cursor { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(-150px, 60px); } 65% { transform: translate(-40px, 150px); } }
+    @keyframes draw { 0% { stroke-dashoffset: 700; } 50%, 100% { stroke-dashoffset: 0; } }
+    @keyframes pick { 0% { transform: translateY(0); } 33% { transform: translateY(70px); } 66% { transform: translateY(140px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="#151516"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+
+  <!-- Swatches -->
+  <rect x="84" y="210" width="50" height="50" fill="#a78bfa"/>
+  <rect x="84" y="280" width="50" height="50" fill="#fbbf24"/>
+  <rect x="84" y="350" width="50" height="50" fill="#f472b6"/>
+  <rect x="84" y="420" width="50" height="50" fill="#ffffff"/>
+  <rect class="pick" x="78" y="204" width="62" height="62" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <!-- Artboard -->
+  <rect x="180" y="180" width="480" height="440" fill="#f5f5f4"/>
+  <circle cx="330" cy="330" r="92" fill="#a78bfa"/>
+  <rect x="380" y="340" width="170" height="170" fill="#151516"/>
+  <path d="M520 220 L610 380 H430 Z" fill="#fbbf24"/>
+  <rect x="220" y="540" width="200" height="16" fill="#151516"/>
+  <rect x="220" y="566" width="130" height="10" fill="#a9a9ad"/>
+  <!-- Pen curve with handles -->
+  <path class="curve" d="M210 470 C300 360 420 600 600 470" fill="none" stroke="#151516" stroke-width="4"/>
+  <path d="M210 470 L300 360 M600 470 L520 560" stroke="#a78bfa" stroke-width="2"/>
+  <rect x="202" y="462" width="16" height="16" fill="#ffffff" stroke="#a78bfa" stroke-width="3"/>
+  <rect x="592" y="462" width="16" height="16" fill="#ffffff" stroke="#a78bfa" stroke-width="3"/>
+  <circle cx="300" cy="360" r="7" fill="#a78bfa"/><circle cx="520" cy="560" r="7" fill="#a78bfa"/>
+  <!-- Selection box -->
+  <rect x="236" y="236" width="188" height="188" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- Cursor -->
+  <path class="cursor" d="M620 300 L620 344 L631 333 L640 352 L648 348 L639 330 L654 330 Z" fill="#151516" stroke="#ffffff" stroke-width="2"/>
+</svg>

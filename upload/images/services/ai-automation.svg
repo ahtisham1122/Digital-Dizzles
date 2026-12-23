@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <!-- AI automation: messages and data flow through AI into replies, reports and entries. Made in code; calm motion only. -->
+  <style>
+    * { transform-box: fill-box; }
+
+    .dot { animation: move 3s linear infinite; }
+    .chip { animation: chip 3s ease-in-out infinite; }
+    .done { opacity: 0; animation: done 3s ease-in-out infinite; }
+    @keyframes move { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+    @keyframes chip { 0%, 100% { opacity: .35; } 50% { opacity: .9; } }
+    @keyframes done { 0%, 40% { opacity: 0; } 55%, 85% { opacity: 1; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .done { opacity: 1; } .dot { display: none; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="#151516"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+
+  <!-- Lines with moving data -->
+  <line x1="230" y1="255" x2="330" y2="360" stroke="#4a4a4e" stroke-width="3"/><circle class="dot" style="--dx:100px;--dy:105px;animation-delay:0s" cx="230" cy="255" r="6" fill="#22d3ee"/><line x1="230" y1="545" x2="330" y2="440" stroke="#4a4a4e" stroke-width="3"/><circle class="dot" style="--dx:100px;--dy:-105px;animation-delay:1.5s" cx="230" cy="545" r="6" fill="#22d3ee"/>
+  <line x1="470" y1="360" x2="560" y2="225" stroke="#4a4a4e" stroke-width="3"/><circle class="dot" style="--dx:90px;--dy:-135px;animation-delay:0.8s" cx="470" cy="360" r="6" fill="#22d3ee"/><line x1="470" y1="400" x2="560" y2="400" stroke="#4a4a4e" stroke-width="3"/><circle class="dot" style="--dx:90px;--dy:0px;animation-delay:2s" cx="470" cy="400" r="6" fill="#22d3ee"/><line x1="470" y1="440" x2="560" y2="575" stroke="#4a4a4e" stroke-width="3"/><circle class="dot" style="--dx:90px;--dy:135px;animation-delay:1.2s" cx="470" cy="440" r="6" fill="#22d3ee"/>
+  <!-- Inputs: a message and a sheet -->
+  <rect x="80" y="220" width="150" height="70" fill="#1c1c1e" stroke="#4a4a4e" stroke-width="2"/><rect x="98" y="238" width="34" height="34" fill="#ffffff"/><path d="M98 272 L108 262 H132" fill="none"/><rect x="144" y="244" width="66" height="8" fill="#ffffff"/><rect x="144" y="260" width="46" height="6" fill="#a9a9ad"/>
+  <rect x="80" y="510" width="150" height="70" fill="#1c1c1e" stroke="#4a4a4e" stroke-width="2"/><rect x="98" y="526" width="32" height="9" fill="#ffffff" opacity="1"/><rect x="136" y="526" width="32" height="9" fill="#ffffff" opacity="1"/><rect x="174" y="526" width="32" height="9" fill="#ffffff" opacity="1"/><rect x="98" y="540" width="32" height="9" fill="#a9a9ad" opacity="0.6"/><rect x="136" y="540" width="32" height="9" fill="#a9a9ad" opacity="0.6"/><rect x="174" y="540" width="32" height="9" fill="#a9a9ad" opacity="0.6"/><rect x="98" y="554" width="32" height="9" fill="#a9a9ad" opacity="0.6"/><rect x="136" y="554" width="32" height="9" fill="#a9a9ad" opacity="0.6"/><rect x="174" y="554" width="32" height="9" fill="#a9a9ad" opacity="0.6"/>
+  <!-- AI chip -->
+  <rect x="350" y="306" width="8" height="18" fill="#a9a9ad"/><rect x="350" y="476" width="8" height="18" fill="#a9a9ad"/><rect x="376" y="306" width="8" height="18" fill="#a9a9ad"/><rect x="376" y="476" width="8" height="18" fill="#a9a9ad"/><rect x="402" y="306" width="8" height="18" fill="#a9a9ad"/><rect x="402" y="476" width="8" height="18" fill="#a9a9ad"/><rect x="428" y="306" width="8" height="18" fill="#a9a9ad"/><rect x="428" y="476" width="8" height="18" fill="#a9a9ad"/>
+  <rect x="330" y="324" width="140" height="152" fill="#1c1c1e" stroke="#22d3ee" stroke-width="3"/>
+  <rect class="chip" x="356" y="350" width="88" height="100" fill="#22d3ee"/>
+  <path d="M378 425 L392 375 H408 L422 425 M384 405 H416" fill="none" stroke="#0b0b0c" stroke-width="7"/>
+  <!-- Outputs: reply, report, entry done -->
+  <rect x="560" y="190" width="160" height="70" fill="#1c1c1e" stroke="#4a4a4e" stroke-width="2"/><rect x="578" y="208" width="90" height="10" fill="#ffffff"/><rect x="578" y="226" width="120" height="7" fill="#a9a9ad"/><rect x="578" y="240" width="70" height="7" fill="#a9a9ad"/>
+  <rect x="560" y="365" width="160" height="70" fill="#1c1c1e" stroke="#4a4a4e" stroke-width="2"/><rect x="580" y="404" width="14" height="16" fill="#ffffff" opacity="0.7"/><rect x="604" y="394" width="14" height="26" fill="#ffffff" opacity="0.7"/><rect x="628" y="400" width="14" height="20" fill="#ffffff" opacity="0.7"/><rect x="652" y="386" width="14" height="34" fill="#ffffff" opacity="0.7"/><rect x="676" y="376" width="14" height="44" fill="#22d3ee" opacity="1"/>
+  <rect x="560" y="540" width="160" height="70" fill="#1c1c1e" stroke="#4a4a4e" stroke-width="2"/><rect x="578" y="560" width="30" height="30" fill="none" stroke="#22d3ee" stroke-width="3"/><path class="done" d="M584 575 L591 583 L603 566" fill="none" stroke="#22d3ee" stroke-width="4"/><rect x="622" y="566" width="80" height="8" fill="#ffffff"/><rect x="622" y="580" width="56" height="6" fill="#a9a9ad"/>
+</svg>

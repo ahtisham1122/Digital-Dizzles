@@ -113,11 +113,10 @@ h3 { font-size: var(--h3); font-weight: 600; line-height: 1.15; letter-spacing: 
 .media video { position: absolute; inset: 0; opacity: 0; transition: opacity .4s; }
 .media.playing video { opacity: 1; }
 
-/* A pop-up that plays a video with sound (showreel on Home, videos on Work) */
-.showreel, .player { max-width: 92vw; margin: auto; border: 0; background: var(--bg); }
-.showreel { width: min(1100px, 92vw); }
-.showreel::backdrop, .player::backdrop { background: rgba(0, 0, 0, .85); }
-.showreel button, .player button { width: 100%; padding: .8em 1.2em; font-weight: 600; color: var(--white); }
+/* A pop-up that plays a video with sound (Work) */
+.player { max-width: 92vw; margin: auto; border: 0; background: var(--bg); }
+.player::backdrop { background: rgba(0, 0, 0, .85); }
+.player button { width: 100%; padding: .8em 1.2em; font-weight: 600; color: var(--white); }
 .player video { width: auto; max-width: 92vw; max-height: calc(92svh - 3.5em); margin: auto; }
 
 
@@ -202,9 +201,12 @@ h3 { font-size: var(--h3); font-weight: 600; line-height: 1.15; letter-spacing: 
 .numbers p { max-width: 20em; font-size: var(--h2); }
 .numbers span { color: var(--red); }
 
-/* One large card for each type of video */
-.type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3em 1.5em; }
-.type-card .media { aspect-ratio: 16 / 10; }
+/* One card for each type of video: 4 in the first row, 3 wider ones below */
+.type-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3em 1.5em; }
+.type-card { grid-column: span 3; }
+.type-card:nth-child(n+5) { grid-column: span 4; }
+.type-card .media { aspect-ratio: 4 / 5; }
+.type-card:nth-child(n+5) .media { aspect-ratio: 16 / 10; }
 .type-info { display: grid; grid-template-columns: 1fr auto; gap: .3em 1em; padding-top: 1em; }
 .type-info p { color: var(--grey); }
 .type-info span { grid-row: 1; grid-column: 2; align-self: center; font-size: var(--small); color: var(--grey); }
@@ -253,12 +255,12 @@ h3 { font-size: var(--h3); font-weight: 600; line-height: 1.15; letter-spacing: 
 
 .work-type { padding-top: 0; }
 .work-type h2 { margin-bottom: .8em; }
-/* Vertical videos: 4 in a row. Wide videos: 2 in a row. */
-.video-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2em 1em; }
-.video-grid.wide { grid-template-columns: 1fr 1fr; }
+/* Each video in its own shape: vertical ones 4 in a row, wide ones 2 in a row */
+.video-grid { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; gap: 2em 1em; }
 .video-tile { display: block; width: 100%; }
 .video-tile .media { aspect-ratio: 9 / 16; }
-.wide .video-tile .media { aspect-ratio: 16 / 9; }
+.video-tile.wide { grid-column: span 2; }
+.video-tile.wide .media { aspect-ratio: 16 / 9; }
 .video-tile b { display: block; padding-top: .7em; line-height: 1.3; }
 .video-tile:hover b { color: var(--grey); }
 .video-tile .media::after {
@@ -360,7 +362,13 @@ h3 { font-size: var(--h3); font-weight: 600; line-height: 1.15; letter-spacing: 
   .hero-stage { --d: calc(100vw - var(--side) * 2); height: auto; min-height: 0; padding: 2em var(--side) 4em; }
   .hero-d, .hero-copy, .hero-button { position: static; width: 100%; max-width: none; transform: none; }
   .hero-copy { margin: 3em 0 1.8em; }
-  .type-grid { grid-template-columns: 1fr; }
+  .type-grid { grid-template-columns: 1fr 1fr; gap: 2em 1em; }
+  .type-card, .type-card:nth-child(n+5) { grid-column: span 1; }
+  .type-card .media, .type-card:nth-child(n+5) .media { aspect-ratio: 4 / 5; }
+  .type-card:last-child { grid-column: 1 / -1; }
+  .type-card:last-child .media { aspect-ratio: 16 / 10; }
+  .type-info { grid-template-columns: 1fr; }
+  .type-info span { grid-row: auto; grid-column: auto; }
   .service-grid { grid-template-columns: 1fr 1fr; }
   .quote { grid-template-columns: 1fr; }
   .quote img { height: auto; aspect-ratio: 4 / 3; }
@@ -380,7 +388,6 @@ h3 { font-size: var(--h3); font-weight: 600; line-height: 1.15; letter-spacing: 
 
 @media (max-width: 600px) {
   .video-grid { grid-template-columns: 1fr 1fr; }
-  .video-grid.wide { grid-template-columns: 1fr; }
   .team-grid { grid-template-columns: 1fr 1fr; gap: 2em 1em; }
 }
 

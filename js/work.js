@@ -6,7 +6,7 @@ const workList = document.querySelector("#work-list");
 
 function videoTile(video) {
   return `
-    <button class="video-tile" type="button" data-video="${video.video}" aria-label="Play ${video.title}">
+    <button class="video-tile${video.wide ? " wide" : ""}" type="button" data-video="${video.video}" aria-label="Play ${video.title}">
       ${mediaHTML(video)}
       <b>${video.title}</b>
     </button>`;
@@ -31,7 +31,7 @@ function showWork() {
     return `
       <section class="section work-type">
         ${chosen ? "" : `<h2>${types[id].name}</h2>`}
-        <div class="video-grid${types[id].wide ? " wide" : ""}">${list.map(videoTile).join("")}</div>
+        <div class="video-grid">${list.map(videoTile).join("")}</div>
       </section>`;
   }).join("");
   setupPreviews(workList);

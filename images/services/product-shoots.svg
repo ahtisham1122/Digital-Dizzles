@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <!-- Product shoots: a product on a podium, lit and framed by the camera. Made in code; calm motion only. -->
+  <style>
+    * { transform-box: fill-box; }
+
+    .beam { animation: beam 5s ease-in-out infinite; }
+    .flash { opacity: 0; animation: flash 5s ease-out infinite; }
+    .focus { transform-origin: center; animation: focus 5s ease-in-out infinite; }
+    .product { animation: turn 10s ease-in-out infinite; transform-origin: center; }
+    @keyframes beam { 0%, 100% { opacity: .1; } 50% { opacity: .2; } }
+    @keyframes flash { 0%, 76% { opacity: 0; } 80% { opacity: .35; } 92%, 100% { opacity: 0; } }
+    @keyframes focus { 0%, 60% { transform: scale(1.25); opacity: .5; } 74%, 100% { transform: scale(1); opacity: 1; } }
+    @keyframes turn { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="#151516"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+
+  <!-- Softbox light -->
+  <rect x="146" y="300" width="6" height="330" fill="#4a4a4e"/>
+  <path d="M86 196 H212 L236 300 H62 Z" fill="#1c1c1e" stroke="#4a4a4e" stroke-width="3"/>
+  <rect x="80" y="286" width="138" height="14" fill="#ffffff" opacity=".85"/>
+  <path class="beam" d="M80 300 H218 L560 560 H300 Z" fill="#ffffff"/>
+  <!-- Podium -->
+  <rect x="290" y="560" width="300" height="80" fill="#1c1c1e"/>
+  <ellipse cx="440" cy="560" rx="150" ry="26" fill="#4a4a4e"/>
+  <!-- Product -->
+  <g class="product">
+    <rect x="410" y="350" width="60" height="22" fill="#ffffff"/>
+    <rect x="396" y="372" width="88" height="190" fill="#2dd4bf"/>
+    <rect x="396" y="430" width="88" height="76" fill="#ffffff"/>
+    <rect x="410" y="446" width="60" height="8" fill="#0b0b0c"/>
+    <rect x="410" y="462" width="44" height="6" fill="#a9a9ad"/>
+    <rect x="410" y="476" width="52" height="6" fill="#a9a9ad"/>
+    <rect x="462" y="380" width="10" height="170" fill="#ffffff" opacity=".25"/>
+  </g>
+  <!-- Camera frame -->
+  <g fill="none" stroke="#ffffff" stroke-width="4">
+    <path d="M290 260 V230 H320"/><path d="M560 230 H590 V260"/>
+    <path d="M290 600 V630 H320"/><path d="M560 630 H590 V600"/>
+  </g>
+  <rect class="focus" x="410" y="410" width="60" height="60" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+  <circle cx="620" cy="196" r="9" fill="#f0241a"/>
+  <rect x="640" y="190" width="70" height="12" fill="#ffffff" opacity=".5"/>
+  <rect class="flash" width="800" height="800" fill="#ffffff"/>
+</svg>

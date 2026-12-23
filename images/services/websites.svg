@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <!-- Websites: a browser window with a page loading. Made in code; calm motion only. -->
+  <style>
+    * { transform-box: fill-box; }
+
+    .load { transform-origin: left; animation: load 6s ease-in-out infinite; }
+    .card { opacity: 0; animation: card 6s ease-out infinite; }
+    .c2 { animation-delay: .3s; } .c3 { animation-delay: .6s; }
+    .cursor { animation: cursor 6s ease-in-out infinite; }
+    .btn { animation: btn 6s ease-in-out infinite; }
+    @keyframes load { 0% { transform: scaleX(0); } 30%, 100% { transform: scaleX(1); } }
+    @keyframes card { 0%, 20% { opacity: 0; transform: translateY(14px); } 35%, 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes cursor { 0%, 30% { transform: translate(150px, 140px); } 60%, 100% { transform: translate(0, 0); } }
+    @keyframes btn { 0%, 62% { fill: #60a5fa; } 66%, 80% { fill: #ffffff; } 86%, 100% { fill: #60a5fa; } }
+    @media (prefers-reduced-motion: reduce) { .card { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#60a5fa" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="#151516"/>
+  <rect width="800" height="800" fill="url(#glow)"/>
+
+  <rect x="100" y="170" width="600" height="460" fill="#0b0b0c" stroke="#4a4a4e" stroke-width="3"/>
+  <rect x="100" y="170" width="600" height="40" fill="#1c1c1e"/>
+  <circle cx="124" cy="190" r="6" fill="#4a4a4e"/><circle cx="144" cy="190" r="6" fill="#4a4a4e"/><circle cx="164" cy="190" r="6" fill="#4a4a4e"/>
+  <rect x="200" y="180" width="380" height="20" fill="#ffffff" opacity=".1"/>
+  <rect class="load" x="100" y="208" width="600" height="3" fill="#60a5fa"/>
+  <!-- Page -->
+  <rect x="130" y="234" width="22" height="22" fill="#60a5fa"/>
+  <rect x="380" y="242" width="50" height="7" fill="#a9a9ad"/><rect x="446" y="242" width="50" height="7" fill="#a9a9ad"/><rect x="512" y="242" width="50" height="7" fill="#a9a9ad"/>
+  <rect x="590" y="234" width="80" height="24" fill="#ffffff"/>
+  <rect x="130" y="300" width="250" height="26" fill="#ffffff"/>
+  <rect x="130" y="336" width="200" height="26" fill="#ffffff"/>
+  <rect x="130" y="378" width="230" height="8" fill="#a9a9ad"/>
+  <rect x="130" y="394" width="190" height="8" fill="#a9a9ad"/>
+  <rect class="btn" x="130" y="420" width="110" height="34" fill="#60a5fa"/>
+  <rect x="410" y="290" width="260" height="170" fill="#1c1c1e"/>
+  <circle cx="610" cy="335" r="22" fill="#60a5fa"/>
+  <path d="M410 460 L490 380 L550 430 L600 395 L670 460 Z" fill="#60a5fa" opacity=".45"/>
+  <g class="card"><rect x="130" y="490" width="170" height="110" fill="#1c1c1e"/><rect x="130" y="490" width="170" height="4" fill="#60a5fa"/><rect x="146" y="514" width="90" height="10" fill="#ffffff"/><rect x="146" y="534" width="130" height="7" fill="#a9a9ad"/><rect x="146" y="548" width="110" height="7" fill="#a9a9ad"/></g>
+  <g class="card c2"><rect x="315" y="490" width="170" height="110" fill="#1c1c1e"/><rect x="315" y="490" width="170" height="4" fill="#60a5fa"/><rect x="331" y="514" width="90" height="10" fill="#ffffff"/><rect x="331" y="534" width="130" height="7" fill="#a9a9ad"/><rect x="331" y="548" width="110" height="7" fill="#a9a9ad"/></g>
+  <g class="card c3"><rect x="500" y="490" width="170" height="110" fill="#1c1c1e"/><rect x="500" y="490" width="170" height="4" fill="#60a5fa"/><rect x="516" y="514" width="90" height="10" fill="#ffffff"/><rect x="516" y="534" width="130" height="7" fill="#a9a9ad"/><rect x="516" y="548" width="110" height="7" fill="#a9a9ad"/></g>
+  <path class="cursor" d="M200 436 L200 480 L211 469 L220 488 L228 484 L219 466 L234 466 Z" fill="#151516" stroke="#ffffff" stroke-width="2"/>
+</svg>
